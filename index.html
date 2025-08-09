@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documento Assinado - UNIRG</title>
+<style>
+    :root {
+        --azul-principal: #1E3A8A;
+        --azul-escuro: #15306d;
+        --cinza-claro: #f4f4f4;
+        --cinza-medio: #e6e6e6;
+        --cinza-borda: #ccc;
+        --cinza-texto: #333;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    body {
+        background: var(--cinza-claro);
+        color: var(--cinza-texto);
+    }
+    header {
+        display: flex;
+        justify-content: flex-end;
+        padding: 8px 20px;
+        background: #fff;
+        border-bottom: 1px solid var(--cinza-borda);
+    }
+    header img {
+        height: 40px;
+    }
+    .tabs {
+        display: flex;
+        border-bottom: 1px solid var(--cinza-borda);
+        background: #fff;
+        margin: 0 20px;
+        padding-top: 10px;
+    }
+    .tab {
+        padding: 8px 15px;
+        font-weight: bold;
+        background: var(--cinza-medio);
+        color: var(--cinza-texto);
+        cursor: pointer;
+        border: 1px solid var(--cinza-borda);
+        border-bottom: none;
+        margin-right: 5px;
+        border-radius: 4px 4px 0 0;
+        font-size: 0.95rem;
+    }
+    .tab.active {
+        background: var(--azul-principal);
+        color: #fff;
+        border-color: var(--azul-principal);
+    }
+    .tab:hover:not(.active) {
+        background: #d1d1d1;
+    }
+    .content {
+        background: #fff;
+        margin: 0 20px 20px 20px;
+        padding: 20px;
+        border: 1px solid var(--cinza-borda);
+        border-top: none;
+        border-radius: 0 0 5px 5px;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .form-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    .form-group input {
+        flex: 1;
+        padding: 6px 10px;
+        border: 1px solid var(--cinza-borda);
+        border-radius: 3px;
+        font-size: 0.95rem;
+    }
+    .form-group button {
+        background: var(--azul-principal);
+        color: white;
+        border: none;
+        padding: 6px 15px;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+    .form-group button:hover {
+        background: var(--azul-escuro);
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin-top: 10px;
+    }
+    th, td {
+        border: 1px solid var(--cinza-borda);
+        padding: 6px 8px;
+        vertical-align: middle;
+    }
+    th {
+        background: #f0f0f0;
+        font-weight: bold;
+    }
+    .icon-search {
+        width: 16px;
+        height: 16px;
+        fill: var(--azul-principal);
+        cursor: pointer;
+        display: block;
+        margin: 0 auto;
+    }
+    .success-msg {
+        margin-top: 10px;
+        padding: 6px;
+        background: #fff3cd;
+        border: 1px solid #ffeeba;
+        border-radius: 3px;
+        color: #856404;
+        font-size: 0.85rem;
+        display: block; /* Agora sempre visível */
+    }
+    footer {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #666;
+        padding: 8px;
+        border-top: 1px solid var(--cinza-borda);
+        background: #f9f9f9;
+    }
+    footer a {
+        color: var(--azul-principal);
+        text-decoration: none;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="Logo_unirG.png" alt="Logo UnirG">
+</header>
+
+<div class="tabs">
+    <div class="tab active" onclick="goToLink('https://sei.unirg.edu.br/visaoAdministrativo/academico/documentoAssinado.xhtml?tipoDoc=DECLARACAO&dados=92551')">Validação Documentos Assinados</div>
+    <div class="tab" onclick="goToLink('https://sei.unirg.edu.br/visaoAdministrativo/academico/documentoAssinado.xhtml?tipoDoc=DECLARACAO&dados=92551')">Diplomas/Certificados</div>
+    <div class="tab" onclick="goToLink('https://sei.unirg.edu.br/visaoAdministrativo/academico/documentoAssinado.xhtml?tipoDoc=DECLARACAO&dados=92551')">Arquivos Institucionais</div>
+    <div class="tab" onclick="goToLink('https://sei.unirg.edu.br/visaoAdministrativo/academico/documentoAssinado.xhtml?tipoDoc=DECLARACAO&dados=92551')">Históricos Digitais</div>
+    <div class="tab" onclick="goToLink('https://sei.unirg.edu.br/visaoAdministrativo/academico/documentoAssinado.xhtml?tipoDoc=DECLARACAO&dados=92551')">Currículos Escolares Digitais</div>
+    <div class="tab" onclick="goToLink('https://sei.unirg.edu.br/visaoAdministrativo/academico/documentoAssinado.xhtml?tipoDoc=DECLARACAO&dados=92551')">Identificação Estudantil</div>
+    <div class="tab" onclick="goToLink('https://sei.unirg.edu.br/visaoAdministrativo/academico/documentoAssinado.xhtml?tipoDoc=DECLARACAO&dados=92551')">Atividade Complementar</div>
+</div>
+
+<div class="content">
+    <div class="form-group">
+        <input type="text" id="docCode" placeholder="Nº Documento Assinado" value="92551">
+        <button onclick="validateDoc()">Consultar</button>
+    </div>
+
+    <div id="resultTable">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nº DOCUMENTO ASSINADO</th>
+                    <th>DESCRIÇÃO</th>
+                    <th>ORIGEM DOCUMENTO</th>
+                    <th>REQUERENTE</th>
+                    <th>CPF</th>
+                    <th>DT.NASCIMENTO</th>
+                    <th>DATA GERAÇÃO DOCUMENTO</th>
+                    <th>VISUALIZAR ARQUIVO</th>
+                    <th>RESPONSÁVEL</th>
+                    <th>CPF</th>
+                    <th>DATA ASSINATURA</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>000000092551</td>
+                    <td>APOSTILAMENTO - SIMPLIFICADO - 2314840429 DEYVID JOSE BARBOZA 23042024 090734162</td>
+                    <td>Declaração</td>
+                    <td>DEYVID JOSE BARBOZA</td>
+                    <td>121.XXX.XXX-01</td>
+                    <td>21/02/1977</td>
+                    <td>23/04/2024</td>
+                    <td style="text-align:center;">
+                        <svg class="icon-search" viewBox="0 0 24 24">
+                            <path d="M10,2A8,8,0,1,0,18,10a8,8,0,0,0-8-8Zm0,14A6,6,0,1,1,16,10,6,6,0,0,1,10,16Z"/>
+                            <path d="M21.71,20.29l-3.4-3.39a1,1,0,0,0-1.42,1.42l3.39,3.4a1,1,0,0,0,1.42-1.42Z"/>
+                        </svg>
+                    </td>
+                    <td>Sara Falcao de Sousa</td>
+                    <td>961.XXX.XXX-68</td>
+                    <td>03/05/2024 07:42:02</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="success-msg">⚠️ Dados Consultados com Sucesso</div>
+    </div>
+</div>
+
+<footer>
+    DESENVOLVIDO POR OTIMIZE-TI &nbsp;|&nbsp; Versão SEI - 8.0.3.15.4483cb68 &nbsp;|&nbsp; 
+    <a href="https://sei.inf.br" target="_blank">https://sei.inf.br</a>
+</footer>
+
+<script>
+    function goToLink(url) {
+        window.open(url, '_blank');
+    }
+    function validateDoc() {
+        alert('Essa função já está exibindo os dados automaticamente.');
+    }
+</script>
+
+</body>
+</html>
+
